@@ -1,22 +1,29 @@
-import { HomePage } from './pages/HomePage'
-import { Routes ,Route} from 'react-router'
-import { Checkoutpage } from './pages/Checkoutpage'
-import './App.css'
-import { OrdersPage } from './pages/OrdersPage'
-import { TrackingPage } from './pages/TrackingPage'
+import { HomePage } from "./pages/HomePage";
+import { Routes, Route } from "react-router";
+import { Checkoutpage } from "./pages/Checkoutpage";
+import "./App.css";
+import { OrdersPage } from "./pages/OrdersPage";
+import { TrackingPage } from "./pages/TrackingPage";
+import { useEffect, useState } from "react";
+import axios from "axios";
 
 function App() {
-  
+  const [cart, setCart] = useState([]);
+
+  useEffect(() => {
+    axios.get("/api/cart-items").then((response) => {
+      setCart(response.data);
+    });
+  }, []);
 
   return (
     <Routes>
-      <Route index element={<HomePage/>}/>
-      <Route path="checkout" element={<Checkoutpage/>}/>
-      <Route path="orders" element={<OrdersPage/>}/>
-      <Route path="tracking" element={<TrackingPage/>}/>
-
+      <Route index element={<HomePage cart={cart} />} />
+      <Route path="checkout" element={<Checkoutpage cart={cart} />} />
+      <Route path="orders" element={<OrdersPage />} />
+      <Route path="tracking" element={<TrackingPage />} />
     </Routes>
-  )
+  );
 }
 
-export default App
+export default App;
