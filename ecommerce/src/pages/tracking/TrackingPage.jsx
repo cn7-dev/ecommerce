@@ -1,7 +1,8 @@
-import { Header } from '../components/Header'
+import { Header } from '../../components/Header'
 import './TrackingPage.css'
 
 export function TrackingPage(){
+    return (
     <>
         <Header/>
         
@@ -44,5 +45,5 @@ export function TrackingPage(){
         </div>
 
     </>
-
+    );
 }

@@ -3,7 +3,7 @@ import { Routes, Route } from "react-router";
 import { Checkoutpage } from "./pages/checkout/Checkoutpage";
 import "./App.css";
 import { OrdersPage } from "./pages/orders/OrdersPage";
-import { TrackingPage } from "./pages/TrackingPage";
+import { TrackingPage } from "./pages/tracking/TrackingPage";
 import { useEffect, useState } from "react";
 import axios from "axios";
 
