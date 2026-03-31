@@ -1,16 +1,15 @@
-import { formatMoney } from "../../utils/money";    
-import { dayjs } from "dayjs";
+import { formatMoney } from "../../utils/money";
+import dayjs from "dayjs";
 
-export function OrderSummary({ cart, deliveryOptions}) {
+export function OrderSummary({ cart, deliveryOptions }) {
   return (
     <div className="order-summary">
       {deliveryOptions.length > 0 &&
         cart.map((cartItem) => {
           const selectedDeliveryOption = deliveryOptions.find(
-            (deiveryOption) => {
-              return deiveryOption.id === cartItem.deliveryOptionId;
-            },
-          );
+            (deliveryOption) => {
+              return deliveryOption.id === cartItem.deliveryOptionId;
+            });
           return (
             <div key={cartItem.productId} className="cart-item-container">
               <div className="delivery-date">
@@ -51,7 +50,7 @@ export function OrderSummary({ cart, deliveryOptions}) {
                   {deliveryOptions.map((deliveryOption) => {
                     let priceString = "Free shipping";
 
-                    if (deliveryOption.price > 0) {
+                    if (deliveryOption.priceCents > 0) {
                       priceString = `${formatMoney(deliveryOption.priceCents)} - Shipping`;
                     }
 
