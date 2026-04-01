@@ -9,7 +9,8 @@ export function OrderSummary({ cart, deliveryOptions }) {
           const selectedDeliveryOption = deliveryOptions.find(
             (deliveryOption) => {
               return deliveryOption.id === cartItem.deliveryOptionId;
-            });
+            },
+          );
           return (
             <div key={cartItem.productId} className="cart-item-container">
               <div className="delivery-date">
@@ -25,7 +26,7 @@ export function OrderSummary({ cart, deliveryOptions }) {
                 <div className="cart-item-details">
                   <div className="product-name">{cartItem.product.name}</div>
                   <div className="product-price">
-                    {formatMoney(cartItem.product.price)}
+                    {formatMoney(cartItem.priceCents)}
                   </div>
                   <div className="product-quantity">
                     <span>
